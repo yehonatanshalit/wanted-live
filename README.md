@@ -1,10 +1,10 @@
 # WANTED LIVE
 
-[![CI](https://github.com/yeonatan1232/wanted-live/actions/workflows/ci.yml/badge.svg)](https://github.com/yeonatan1232/wanted-live/actions/workflows/ci.yml)
+[![CI](https://github.com/yehonatanshalit/wanted-live/actions/workflows/ci.yml/badge.svg)](https://github.com/yehonatanshalit/wanted-live/actions/workflows/ci.yml)
 
 An interactive overlay game for TikTok LIVE. A printing press makes a **WANTED poster** for every viewer who takes part: their profile photo in sepia, a silly random crime, and a bounty that grows live as they like, follow and send gifts.
 
-**[▶ Try the demo in your browser](https://yeonatan1232.github.io/wanted-live/)** (a simulated crowd, nothing to install)
+**[▶ Try the demo in your browser](https://yehonatanshalit.github.io/wanted-live/)** (a simulated crowd, nothing to install)
 
 ![WANTED LIVE in simulation mode](docs/screenshot.png)
 
@@ -87,4 +87,4 @@ Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md
 
 WANTED LIVE הוא משחק אינטראקטיבי ללייב בטיקטוק. מכבש דפוס מדפיס פוסטר WANTED לכל צופה שמשתתף: תמונת הפרופיל שלו בגווני ספיה, פשע מצחיק אקראי ופרס כספי שגדל בזמן אמת. כתיבה בצ'אט נותנת פוסטר בחינם, לייק מוסיף $500, מעקב מוסיף $100K, וכל מטבע במתנה מוסיף מיליון דולר ופוסטר זהב שעוקף את התור.
 
-להרצה: `npm install`, ואז `npm start -- --user <הכינוי שלך>`. ב-TikTok LIVE Studio מוסיפים מקור מסוג Link עם הכתובת `http://coin.localtest.me:8787/` ברזולוציה 1080×1920. אפשר לנסות בדפדפן בלי להתקין כלום: https://yeonatan1232.github.io/wanted-live/ . לניסיון מקומי בלי טיקטוק: `npm start -- --offline` ופותחים את `http://localhost:8787/?sim=20`.
+להרצה: `npm install`, ואז `npm start -- --user <הכינוי שלך>`. ב-TikTok LIVE Studio מוסיפים מקור מסוג Link עם הכתובת `http://coin.localtest.me:8787/` ברזולוציה 1080×1920. אפשר לנסות בדפדפן בלי להתקין כלום: https://yehonatanshalit.github.io/wanted-live/ . לניסיון מקומי בלי טיקטוק: `npm start -- --offline` ופותחים את `http://localhost:8787/?sim=20`.
