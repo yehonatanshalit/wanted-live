@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "tiktok-live-connector": "^2.5.0",
+    "tiktok-live-gift-streaks": "^0.1.0",
     "ws": "^8.22.1"
   },
   "devDependencies": {
