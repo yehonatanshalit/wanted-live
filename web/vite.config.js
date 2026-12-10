@@ -9,5 +9,6 @@ export default defineConfig({
       '/avatar': 'http://localhost:8787',
     },
   },
+  base: './', // relative asset paths, so the build also works under a sub-path (GitHub Pages)
   build: { outDir: 'dist', target: 'es2022' },
 });

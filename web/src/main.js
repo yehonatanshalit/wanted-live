@@ -2,9 +2,11 @@ import { Wanted, bountyConfig, money, rankOf } from './model.js';
 import { PW, PH, createPoster, drawBlank, loadFace, faceUrl, seedOf } from './poster.js';
 import { Sfx } from './audio.js';
 import { Net } from './net.js';
+import { DEMO } from './base.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
+if (DEMO && !params.has('sim')) params.set('sim', '20');
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = (name, max) => { const c = [...String(name || 'Viewer')]; return c.length > max ? `${c.slice(0, max - 1).join('')}…` : c.join(''); };
@@ -368,7 +370,7 @@ showLegend();
 void document.fonts.ready.then(showLegend); // widths change once the web fonts arrive
 function showHealth() {
   $('handle').textContent = status.username ? `@${status.username}` : '';
-  $('health').textContent = params.has('sim') ? 'SIM' : !net.online ? 'no server' : status.offline ? 'rehearsal' : status.connected ? '' : 'waiting for LIVE…';
+  $('health').textContent = DEMO ? 'DEMO' : params.has('sim') ? 'SIM' : !net.online ? 'no server' : status.offline ? 'rehearsal' : status.connected ? '' : 'waiting for LIVE…';
 }
 net.on('hello', m => {
   if (m.build) {
@@ -389,7 +391,7 @@ net.on('like', m => model.like(m.user, m.count));
 net.on('follow', m => model.follow(m.user));
 net.on('share', m => model.share(m.user));
 net.on('gift', m => model.gift(m.user, m.coins, m.giftName));
-net.connect();
+if (!DEMO) net.connect();
 showHealth();
 
 // ---------- rehearsal crowd: ?sim=30 ----------

@@ -6,4 +6,6 @@ export const SERVER = local ? '' : 'http://127.0.0.1:8787';
 export const WS_URL = local
   ? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`
   : 'ws://127.0.0.1:8787/ws';
+// A demo build (VITE_DEMO=1, used for the GitHub Pages demo) never talks to a server: the crowd is simulated.
+export const DEMO = import.meta.env.VITE_DEMO === '1';
 export const absolute = (url) => (url && url.startsWith('/') ? SERVER + url : url);
