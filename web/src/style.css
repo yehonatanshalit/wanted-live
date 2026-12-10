@@ -47,7 +47,7 @@ bdi { unicode-bidi: isolate; }
 #legend div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; font-size: 23px; line-height: 1.6; white-space: nowrap; }
 #legend b { font-weight: 700; }
 #legend span { font-weight: 900; color: var(--gold); }
-#legend div { flex-wrap: nowrap; }
+#legend div { flex-wrap: nowrap; gap: 8px; }
 #legend .gift { flex-wrap: wrap; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--edge); }
 #legend .gift b { width: 100%; text-align: center; }
 #legend .gift span { font-size: 30px; width: 100%; text-align: center; line-height: 1.1; }

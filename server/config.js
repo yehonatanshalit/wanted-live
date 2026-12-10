@@ -19,6 +19,8 @@ export function loadConfig(args = process.argv.slice(2)) {
   if (!config.offline && !/^[\w.]{1,64}$/.test(config.username)) throw new Error('Set --user <handle>, or copy server/config.example.json to server/config.json and set username, or use --offline');
   if (!Number.isInteger(config.port) || config.port < 1 || config.port > 65535) throw new Error('Invalid port');
   if (!Array.isArray(config.avatarAllowlist) || config.avatarAllowlist.some(x => typeof x !== 'string')) throw new Error('Invalid avatarAllowlist');
+  if (config.bounty !== undefined && (typeof config.bounty !== 'object' || config.bounty === null ||
+      Object.values(config.bounty).some(v => typeof v !== 'number' || !Number.isFinite(v) || v <= 0))) throw new Error('Invalid bounty: use positive numbers');
   return config;
 }
 

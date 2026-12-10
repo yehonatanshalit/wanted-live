@@ -27,23 +27,23 @@ An interactive overlay game for TikTok LIVE. A printing press makes a **WANTED p
 
 ```bash
 npm install
-npm run build          # builds the page into web/dist
-npm test               # 13 tests: game model + server event handling
+npm test               # game model + server event handling
+npm start              # builds the page and starts the server
 ```
 
 Try it without TikTok, with a simulated crowd:
 
 ```bash
-node server/index.js --offline
+npm start -- --offline
 # open http://localhost:8787/?sim=20
 ```
 
-`?sim=N` simulates N viewers, `&every=MS` sets how often they act (default 1800 ms). With `?sim` or `?dev`, keys trigger events by hand: `c` chat, `j` join, `l` like, `f` follow, `g` / `h` / `d` gifts of 1 / 5 / 30 coins (hold Shift for a new viewer).
+`?sim=N` simulates N viewers, `&every=MS` sets how often they act (default 1800 ms). `?volume=0.5` sets the sound volume from 0 to 1 (`?volume=0` is silent). With `?sim` or `?dev`, keys trigger events by hand: `c` chat, `j` join, `l` like, `f` follow, `g` / `h` / `d` gifts of 1 / 5 / 30 coins (hold Shift for a new viewer).
 
 ## Going LIVE
 
 1. Copy `server/config.example.json` to `server/config.json` and set `username` to your TikTok handle (without `@`). Or pass `--user <handle>` instead.
-2. Start the server: `node server/index.js`. It connects to your LIVE when it starts, and keeps retrying until you are live.
+2. Start it: `npm start`. It connects to your LIVE when it starts, and keeps retrying until you are live.
 3. In TikTok LIVE Studio add a **Link** source with `http://coin.localtest.me:8787/` at **1080×1920**. (`localtest.me` is a public domain that points to `127.0.0.1`, so the page loads from your own PC.)
 
 Only one server can run on a port, and only one TikTok connection per account should run at a time.
@@ -55,13 +55,14 @@ Only one server can run on a port, and only one TikTok connection per account sh
 | TikTok handle | `username` | `--user <handle>` |
 | Port (default 8787) | `port` | `--port <n>` |
 | Game only, no TikTok | | `--offline` |
+| Bounty per like / follow / share / gift coin | `bounty` (`likeBounty`, `followBounty`, `shareBounty`, `coinBounty`) | |
 | Hosts allowed for profile photos | `avatarAllowlist` | |
 | Other pages allowed to call the server | `allowedOrigins` | |
 
 ## How it works
 
 - `server/` (Node): connects to TikTok LIVE through [tiktok-live-connector](https://github.com/zerodytrash/TikTok-Live-Connector), turns chat, likes, follows and gifts into small events, and sends them to the page over a WebSocket. Profile photos are downloaded only from allowlisted TikTok CDN hosts, checked to be real images, and cached in `server/data/` (git-ignored). The page never sees the original photo URLs.
-- `web/` (Vite, no framework): `model.js` holds the game rules (queue, bounties, ranks) and is fully unit tested; `poster.js` draws posters on a canvas; `main.js` runs the press animation and the UI.
+- `web/` (Vite, no framework): `model.js` holds the game rules (queue, bounties, ranks) and is fully unit tested; `crimes.js` is the list of silly crimes (add your own); `poster.js` draws posters on a canvas; `main.js` runs the press animation and the UI.
 
 ## Notes
 
@@ -82,4 +83,4 @@ Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md
 
 WANTED LIVE הוא משחק אינטראקטיבי ללייב בטיקטוק. מכבש דפוס מדפיס פוסטר WANTED לכל צופה שמשתתף: תמונת הפרופיל שלו בגווני ספיה, פשע מצחיק אקראי ופרס כספי שגדל בזמן אמת. כתיבה בצ'אט נותנת פוסטר בחינם, לייק מוסיף $500, מעקב מוסיף $100K, וכל מטבע במתנה מוסיף מיליון דולר ופוסטר זהב שעוקף את התור.
 
-להרצה: `npm install`, ואז `npm run build`, ואז `node server/index.js --user <הכינוי שלך>`. ב-TikTok LIVE Studio מוסיפים מקור מסוג Link עם הכתובת `http://coin.localtest.me:8787/` ברזולוציה 1080×1920. לניסיון בלי טיקטוק: `node server/index.js --offline` ופותחים את `http://localhost:8787/?sim=20`.
+להרצה: `npm install`, ואז `npm start -- --user <הכינוי שלך>`. ב-TikTok LIVE Studio מוסיפים מקור מסוג Link עם הכתובת `http://coin.localtest.me:8787/` ברזולוציה 1080×1920. לניסיון בלי טיקטוק: `npm start -- --offline` ופותחים את `http://localhost:8787/?sim=20`.

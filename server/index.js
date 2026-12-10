@@ -164,7 +164,7 @@ wss.on('connection', socket => {
   socket.alive = true;
   socket.on('pong', () => { socket.alive = true; });
   socket.on('error', () => {});
-  socket.send(JSON.stringify({ type: 'hello', status: { ...status }, build: buildId() }));
+  socket.send(JSON.stringify({ type: 'hello', status: { ...status }, bounty: config.bounty || {}, build: buildId() }));
 });
 const heartbeat = setInterval(() => {
   for (const socket of wss.clients) {

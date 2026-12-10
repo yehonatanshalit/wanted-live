@@ -1,4 +1,4 @@
-import { Wanted, money, rankOf } from './model.js';
+import { Wanted, bountyConfig, money, rankOf } from './model.js';
 import { PW, PH, createPoster, drawBlank, loadFace, faceUrl, seedOf } from './poster.js';
 import { Sfx } from './audio.js';
 import { Net } from './net.js';
@@ -72,7 +72,8 @@ await Promise.race([
   g.fillRect(0, 0, W, H);
 })();
 
-const sfx = new Sfx();
+const volume = params.has('volume') ? Number(params.get('volume')) : 1;
+const sfx = new Sfx(Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 1);
 sfx.ensure();
 addEventListener('pointerdown', () => sfx.ensure());
 addEventListener('keydown', () => sfx.ensure());
@@ -351,6 +352,20 @@ requestAnimationFrame(fxFrame);
 // ---------- TikTok events (through the local server) ----------
 const net = new Net();
 let status = { connected: false, offline: false };
+// shrinks an element's text until its legend row fits (bounties come from config, so lengths vary)
+function shrinkToFit(el, row, min = 14) {
+  el.style.fontSize = '';
+  for (let size = parseFloat(getComputedStyle(el).fontSize); row.scrollWidth > row.clientWidth && size > min; size -= 1) el.style.fontSize = `${size - 1}px`;
+}
+function showLegend() {
+  $('legend-like').textContent = `+${compact(model.cfg.likeBounty)}`;
+  $('legend-follow').textContent = `+${compact(model.cfg.followBounty)}`;
+  $('legend-coin').textContent = `+${money(model.cfg.coinBounty)}`;
+  for (const id of ['legend-like', 'legend-follow']) shrinkToFit($(id).parentElement, $(id).parentElement);
+  shrinkToFit($('legend-coin'), $('legend-coin').parentElement);
+}
+showLegend();
+void document.fonts.ready.then(showLegend); // widths change once the web fonts arrive
 function showHealth() {
   $('handle').textContent = status.username ? `@${status.username}` : '';
   $('health').textContent = params.has('sim') ? 'SIM' : !net.online ? 'no server' : status.offline ? 'rehearsal' : status.connected ? '' : 'waiting for LIVE…';
@@ -361,6 +376,8 @@ net.on('hello', m => {
     window.__build = m.build;
   }
   status = m.status || status;
+  Object.assign(model.cfg, bountyConfig(m.bounty));
+  showLegend();
   showHealth();
 });
 net.on('status', m => { status = m; showHealth(); });

@@ -1,13 +1,15 @@
 // All sound is synthesised in the browser: no audio files, nothing copyrighted.
 export class Sfx {
-  constructor() { this.ctx = null; this.out = null; this.buzz = null; }
+  // volume 0..1 (from ?volume=); 0 turns sound off completely
+  constructor(volume = 1) { this.ctx = null; this.out = null; this.buzz = null; this.volume = volume; }
   ensure() {
+    if (!(this.volume > 0)) return false;
     try {
       if (!this.ctx) {
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         this.out = this.ctx.createDynamicsCompressor();
         const gain = this.ctx.createGain();
-        gain.gain.value = 0.5;
+        gain.gain.value = 0.5 * this.volume;
         this.out.connect(gain).connect(this.ctx.destination);
       }
       if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => {});

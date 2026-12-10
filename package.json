@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "vite build web && node server/index.js",
     "server": "node server/index.js",
     "dev": "vite web",
     "build": "vite build web",

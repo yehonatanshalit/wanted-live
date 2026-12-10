@@ -7,8 +7,7 @@ Thanks for helping! Small, focused pull requests are the easiest to review.
 ```bash
 npm install
 npm test
-npm run build
-node server/index.js --offline   # then open http://localhost:8787/?sim=20
+npm start -- --offline   # then open http://localhost:8787/?sim=20
 ```
 
 For live reload while you work on the page, run `npm run dev` (Vite on port 5173) next to the server; Vite forwards `/ws`, `/api` and `/avatar` to it.

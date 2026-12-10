@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Wanted, rankOf, money } from './model.js';
+import { Wanted, bountyConfig, rankOf, money, CRIMES } from './model.js';
 
 const u = id => ({ userId: id, nickname: id });
 function make(cfg = {}) {
@@ -81,4 +81,20 @@ test('ranks and money formatting', () => {
   assert.equal(rankOf(1000000), 'MOST WANTED');
   assert.equal(rankOf(250000000), 'KINGPIN');
   assert.equal(money(1250000), '$1,250,000');
+});
+
+test('bounty settings: only known keys with positive numbers are used', () => {
+  assert.deepEqual(bountyConfig({ likeBounty: 1000, coinBounty: 5e6, followBounty: -1, shareBounty: '9', other: 7 }),
+    { likeBounty: 1000, coinBounty: 5e6 });
+  assert.deepEqual(bountyConfig(null), {});
+  const { w } = make(bountyConfig({ likeBounty: 1000 }));
+  w.chat(u('a'));
+  const before = w.outlaws.get('a').bounty;
+  w.like(u('a'), 3);
+  assert.equal(w.outlaws.get('a').bounty, before + 3000);
+});
+
+test('every crime is a short non-empty line', () => {
+  assert.ok(CRIMES.length >= 20);
+  for (const crime of CRIMES) assert.ok(typeof crime === 'string' && crime.length > 0 && crime.length <= 40, crime);
 });

@@ -1,6 +1,7 @@
 {
   "port": 8787,
   "username": "",
+  "bounty": { "likeBounty": 500, "followBounty": 100000, "shareBounty": 50000, "coinBounty": 1000000 },
   "avatarAllowlist": ["*.tiktokcdn.com", "*.tiktokcdn-us.com", "*.ibyteimg.com"],
   "allowedOrigins": ["http://coin.localtest.me:8787", "https://coin.localtest.me:8787"]
 }

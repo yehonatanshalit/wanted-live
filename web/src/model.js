@@ -1,5 +1,7 @@
 // WANTED LIVE — rules only (no drawing). Every viewer can get a WANTED poster printed with their photo,
 // a random silly "crime" and a bounty. Likes, follows and gifts raise the bounty; gifts print in gold, first.
+import { CRIMES } from './crimes.js';
+
 export const CFG = {
   likeBounty: 500,          // $ per like
   followBounty: 100000,
@@ -11,15 +13,18 @@ export const CFG = {
   likeQueueLimit: 8,
 };
 
-export const CRIMES = [
-  'stealing all the hearts', 'being way too cool', 'eating the last slice of pizza', 'scrolling at 3 AM', 'leaving everyone on read',
-  'dangerously good vibes', 'laughing too loud', 'never going to sleep', 'stealing the WiFi', 'sending 47 voice notes',
-  'being the main character', 'chronic yapping', 'looking too fresh', 'forgetting every password', 'skipping leg day',
-  'starting drama in the group chat', 'having 200 open tabs', 'singing in the shower', 'spoiling the ending', 'double texting',
-  'saying "5 more minutes"', 'winning every argument', 'taking 300 selfies', 'eating snacks at midnight', 'ghosting the alarm clock',
-  'dancing when nobody asked', 'too much rizz', 'borrowing chargers forever', 'liking a 3-year-old post', 'being suspiciously lucky',
-  'replying "lol" with a straight face', 'hogging the blanket', 'unlimited sass', 'being late but fabulous', 'stealing the spotlight',
-];
+export { CRIMES };
+// Keeps only the bounty settings a streamer may change, and only when they are positive numbers.
+export const BOUNTY_KEYS = ['likeBounty', 'followBounty', 'shareBounty', 'coinBounty'];
+export function bountyConfig(input) {
+  const out = {};
+  if (!input || typeof input !== 'object') return out;
+  for (const key of BOUNTY_KEYS) {
+    const value = input[key];
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) out[key] = value;
+  }
+  return out;
+}
 export const RANKS = [[100000000, 'KINGPIN'], [10000000, 'LEGEND'], [1000000, 'MOST WANTED'], [100000, 'NOTORIOUS'], [25000, 'OUTLAW'], [0, 'ROOKIE']];
 export const rankOf = bounty => RANKS.find(([min]) => bounty >= min)[1];
 export const money = n => `$${Math.round(n).toLocaleString('en-US')}`;
