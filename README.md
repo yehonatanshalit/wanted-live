@@ -1,5 +1,7 @@
 # WANTED LIVE
 
+[![CI](https://github.com/yeonatan1232/wanted-live/actions/workflows/ci.yml/badge.svg)](https://github.com/yeonatan1232/wanted-live/actions/workflows/ci.yml)
+
 An interactive overlay game for TikTok LIVE. A printing press makes a **WANTED poster** for every viewer who takes part: their profile photo in sepia, a silly random crime, and a bounty that grows live as they like, follow and send gifts.
 
 ![WANTED LIVE in simulation mode](docs/screenshot.png)
