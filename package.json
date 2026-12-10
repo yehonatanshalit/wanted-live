@@ -1,0 +1,23 @@
+{
+  "name": "wanted-live",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node server/index.js",
+    "dev": "vite web",
+    "build": "vite build web",
+    "test": "node --test web/src/model.test.js server/test.js"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.22.1"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5"
+  },
+  "description": "Interactive TikTok LIVE overlay: a printing press makes a WANTED poster with a live bounty for every viewer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WANTED LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg" width="1080" height="1920"></canvas>
+    <div id="ui">
+      <div id="banner">
+        <div class="b1">TYPE ANYTHING IN CHAT</div>
+        <div class="b2">and get your <b>WANTED</b> poster · <i>FREE</i></div>
+      </div>
+
+      <div id="top" class="col">
+        <div class="col-title">MOST WANTED</div>
+        <div id="top-list"></div>
+      </div>
+
+      <div id="press">
+        <div id="bed"></div>
+        <div id="paper"><canvas id="blank" width="560" height="760"></canvas></div>
+        <div class="rail l"></div>
+        <div class="rail r"></div>
+        <div id="carriage"><div id="head"><i></i></div></div>
+      </div>
+
+      <div id="side" class="col">
+        <div class="col-title">NOW PRINTING</div>
+        <div id="now"><img alt=""><span></span></div>
+        <div class="col-title small">UP NEXT</div>
+        <div id="next"></div>
+        <div id="legend">
+          <div><b>💬 Chat</b><span>FREE</span></div>
+          <div><b>❤️ Like</b><span>+$500</span></div>
+          <div><b>➕ Follow</b><span>+$100K</span></div>
+          <div class="gift"><b>🎁 Any gift</b><span>+$1,000,000</span><em>per coin · GOLD poster<br>skips the line</em></div>
+        </div>
+      </div>
+
+      <div id="wall"></div>
+      <div id="toast"></div>
+      <canvas id="fx" width="1080" height="1920"></canvas>
+      <div id="footer"><span id="printed"></span><span id="health"></span><span id="handle"></span></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
