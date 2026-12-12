@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Wanted, bountyConfig, rankOf, money, CRIMES } from './model.js';
+import { Wanted, bountyConfig, loadSaved, mergeSaved, rankOf, money, CRIMES } from './model.js';
 
 const u = id => ({ userId: id, nickname: id });
 function make(cfg = {}) {
@@ -97,4 +97,41 @@ test('bounty settings: only known keys with positive numbers are used', () => {
 test('every crime is a short non-empty line', () => {
   assert.ok(CRIMES.length >= 20);
   for (const crime of CRIMES) assert.ok(typeof crime === 'string' && crime.length > 0 && crime.length <= 40, crime);
+});
+
+test('autosave preserves inactive viewers without refreshing their expiry', () => {
+  const hour = 3600000;
+  const now = 6 * hour;
+  const old = { id: 'a', bounty: 750000, coins: 3, crime: 'Example', seen: now - hour };
+  const saved = loadSaved({ at: now, list: [old] }, now);
+  const w = new Wanted({ now: () => now });
+  w.chat(u('b'));
+  const list = mergeSaved(saved, w.outlaws, now);
+  assert.deepEqual(list.find(o => o.id === 'a'), old);
+  assert.equal(list.find(o => o.id === 'b').seen, now);
+  const later = now + 3 * hour;
+  assert.deepEqual(mergeSaved(loadSaved({ at: now, list }, later), w.outlaws, later).map(o => o.id), ['b']);
+});
+
+test('legacy entries use the snapshot timestamp and expired restores are ignored', () => {
+  const at = 10;
+  const old = { id: 'a', bounty: 750000, coins: 3, crime: 'Example' };
+  const saved = loadSaved({ at, list: [old] }, at);
+  assert.equal(saved.get('a').seen, at);
+  const w = new Wanted({ restore: id => saved.get(id), now: () => at + 4 * 3600000 });
+  assert.equal(w.ensure(u('a')).coins, 0);
+});
+
+test('live records override saved ones before the combined 400-viewer limit', () => {
+  const now = 5000;
+  const entries = Array.from({ length: 400 }, (_, i) => ({ id: String(i), bounty: i + 1, seen: now - 1 }));
+  const saved = loadSaved({ list: entries }, now);
+  const w = new Wanted({ restore: id => saved.get(id), now: () => now });
+  w.gift(u('0'), 1);
+  w.gift(u('new'), 2);
+  const merged = mergeSaved(saved, w.outlaws, now);
+  assert.equal(merged.length, 400);
+  assert.equal(merged[0].id, 'new');
+  assert.equal(merged.find(o => o.id === '0').bounty, 1000001);
+  assert.equal(merged.some(o => o.id === '1'), false);
 });

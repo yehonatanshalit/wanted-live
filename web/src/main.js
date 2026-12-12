@@ -1,4 +1,4 @@
-import { Wanted, bountyConfig, money, rankOf } from './model.js';
+import { Wanted, bountyConfig, money, rankOf, loadSaved, mergeSaved } from './model.js';
 import { PW, PH, createPoster, drawBlank, loadFace, faceUrl, seedOf } from './poster.js';
 import { Sfx } from './audio.js';
 import { Net } from './net.js';
@@ -84,18 +84,23 @@ addEventListener('keydown', () => sfx.ensure());
 const SAVE_KEY = 'wanted-v1';
 let saved = new Map();
 try {
-  const data = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-  if (data && Date.now() - data.at < 4 * 3600 * 1000) saved = new Map(data.list.map(o => [o.id, o]));
+  saved = loadSaved(JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'), Date.now());
 } catch { /* storage unavailable */ }
 
 const live = new Map(); // outlaw id → posters currently on screen
-const model = new Wanted({ restore: id => saved.get(id) || null, emit: (type, data) => handlers[type]?.(data || {}) });
-setInterval(() => {
+const model = new Wanted({ restore: id => saved.get(id), emit: (type, data) => handlers[type]?.(data || {}) });
+
+function saveBounties() {
+  const at = Date.now();
+  const list = mergeSaved(saved, model.outlaws, at);
+  saved = new Map(list.map(o => [o.id, o]));
   try {
-    const list = [...model.outlaws.values()].sort((a, b) => b.bounty - a.bounty).slice(0, 400).map(o => ({ id: o.id, bounty: o.bounty, crime: o.crime, coins: o.coins }));
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ at: Date.now(), list }));
-  } catch { /* ignore */ }
-}, 8000);
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ at, list }));
+  } catch { /* storage unavailable */ }
+}
+
+setInterval(saveBounties, 8000);
+addEventListener('pagehide', saveBounties);
 
 // ---------- small helpers ----------
 const sleep = ms => new Promise(r => setTimeout(r, ms));
