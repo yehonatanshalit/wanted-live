@@ -40,6 +40,33 @@ const DEMOS = [
   { name: 'Lil Hamster', emoji: '🐹', crime: 'running all night' },
 ];
 
+const SAVE_TTL_MS = 4 * 3600 * 1000;
+const SAVE_LIMIT = 400;
+const isFresh = (seen, now) => Number.isFinite(seen) && now - seen < SAVE_TTL_MS;
+
+export function loadSaved(data, now) {
+  if (!Array.isArray(data?.list)) return new Map();
+  const saved = new Map();
+  for (const entry of data.list) {
+    const seen = entry?.seen ?? data.at; // legacy snapshots stored a single timestamp
+    if (entry?.id != null && isFresh(seen, now)) {
+      saved.set(entry.id, { ...entry, seen });
+    }
+  }
+  return saved;
+}
+
+export function mergeSaved(saved, outlaws, now) {
+  const merged = new Map(saved);
+  for (const { id, bounty, crime, coins, seen } of outlaws.values()) {
+    merged.set(id, { id, bounty, crime, coins, seen });
+  }
+  return [...merged.values()]
+    .filter(({ seen }) => isFresh(seen, now))
+    .sort((a, b) => b.bounty - a.bounty)
+    .slice(0, SAVE_LIMIT);
+}
+
 export class Wanted {
   constructor({ emit = () => {}, random = Math.random, now = Date.now, cfg = {}, restore = () => null } = {}) {
     this.cfg = { ...CFG, ...cfg };
@@ -53,15 +80,18 @@ export class Wanted {
     this.printed = 0;
   }
   ensure(user) {
+    const seen = this.now();
     let o = this.outlaws.get(user.userId);
     if (o) {
+      o.seen = seen;
       if (user.nickname) o.name = user.nickname;
       if (user.avatarUrl) o.avatarUrl = user.avatarUrl;
       return o;
     }
-    const old = this.restore(user.userId);
+    const remembered = this.restore(user.userId);
+    const old = remembered && (remembered.seen == null || isFresh(remembered.seen, seen)) ? remembered : null;
     o = {
-      id: user.userId, name: user.nickname || 'Viewer', avatarUrl: user.avatarUrl || null,
+      id: user.userId, seen, name: user.nickname || 'Viewer', avatarUrl: user.avatarUrl || null,
       // most start small, a lucky few start high: $1,000 – $99,000
       bounty: old?.bounty ?? 1000 * (1 + Math.floor(this.random() ** 2.4 * 99)),
       crime: old?.crime ?? CRIMES[Math.floor(this.random() * CRIMES.length)],
