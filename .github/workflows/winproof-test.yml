@@ -1,0 +1,10 @@
+name: winproof test
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  winproof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: yehonatanshalit/winproof@v0
